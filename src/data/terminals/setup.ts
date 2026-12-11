@@ -10,7 +10,8 @@ export function termScenarioSetup(): TerminalScenario {
     intro: [
       "YOCTO-TRON TRAINING SHELL v2.6 — simulated build host",
       "You are in ~/bitbake-builds with your layers already cloned",
-      "(bitbake, openembedded-core, meta-yocto — see the manual setup page).",
+      "(bitbake, openembedded-core, meta-yocto, per the manual setup page).",
+      "This simulation is pinned to the yocto-6.0.1 LTS branch: best practice #1.",
       "",
       "Type 'help' or click a suggestion chip below. Click the output to fast-forward.",
       "",

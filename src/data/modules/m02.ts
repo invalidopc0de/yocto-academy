@@ -38,10 +38,11 @@ bitbake-setup init</pre>
 <p>The result is a Setup directory containing <span class="term-inline">build/</span> (the BitBake build), <span class="term-inline">layers/</span> (the cloned layers) and <span class="term-inline">config/</span>. Enter it with:</p>
 <pre class="code" data-lang="sh" data-ref="https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html" data-reftext="Quick Build — Building Your Image, step 1">source poky-master/build/init-build-env</pre>
 <p>Configuration in this world is done with <b>fragments</b> via <span class="term-inline">bitbake-config-build</span> — inspect what's on, flip options:</p>
+<p><b>Dev convenience only:</b> the first fragment below enables passwordless root login (modern builds deny it). Never ship it to production.</p>
 <pre class="code" data-lang="sh" data-ref="https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html" data-reftext="Quick Build — bitbake-config-build">bitbake-config-build list-fragments
 bitbake-config-build enable-fragment core/yocto/root-login-with-empty-password
 bitbake-config-build enable-fragment core/yocto/sstate-mirror-cdn</pre>
-<p class="oc-muted" style="color:var(--dim)">The first fragment allows passwordless root login in dev images (the modern default denies it!). The second pulls prebuilt artifacts from Yocto's sstate mirror CDN when your network can download faster than you can build. Fragments reference: <a href="https://docs.yoctoproject.org/ref-manual/fragments.html" target="_blank" rel="noopener">ref-manual/fragments.html</a>.</p>
+<p class="oc-muted" style="color:var(--dim)">The second fragment pulls prebuilt artifacts from Yocto's sstate mirror CDN when your network can download faster than you can build. Fragments reference: <a href="https://docs.yoctoproject.org/ref-manual/fragments.html" target="_blank" rel="noopener">ref-manual/fragments.html</a>.</p>
 
 <h3 class="lh" style="color:var(--accent)">PATH B · MANUAL SETUP (THE CLASSIC, STILL FULLY DOCUMENTED)</h3>
 <pre class="code" data-lang="sh" data-ref="https://docs.yoctoproject.org/dev-manual/poky-manual-setup.html" data-reftext="dev-manual/poky-manual-setup.html — Obtaining The Source Repositories">mkdir bitbake-builds
@@ -83,7 +84,7 @@ BBLAYERS ?= " \\
     /home/user/mystuff/meta-mylayer \\
     "
 </pre>
-<p class="oc-muted" style="color:var(--dim)">File roles: <a href="https://docs.yoctoproject.org/ref-manual/structure.html" target="_blank" rel="noopener">ref-manual/structure.html</a>. The example above is the docs' own bblayers example.</p>
+<p class="oc-muted" style="color:var(--dim)">File roles: <a href="https://docs.yoctoproject.org/ref-manual/structure.html" target="_blank" rel="noopener">ref-manual/structure.html</a>. The example above is the docs' own bblayers example; it still uses the old umbrella-poky paths. In the three-repo layout from Path B, "meta" lives inside openembedded-core/ and meta-poky/meta-yocto-bsp inside the meta-yocto repo (Module 4's show-layers output uses that layout).</p>
 
 <h3 class="lh">MACHINE vs DISTRO — THE TWO AXES</h3>
 <ul>
@@ -126,7 +127,8 @@ runqemu /home/you/build/tmp/deploy/images/qemux86-64/core-image-minimal-qemux86-
   <li>Quit: the shutdown icon, or <kbd>Ctrl</kbd>+<kbd>C</kbd> in the runqemu window.</li>
   <li>Switch consoles with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>2</kbd>/<kbd>3</kbd> (graphical / serial).</li>
   <li>Which images have SSH? <b>core-image-sato</b>: dropbear (root password disabled) · <b>core-image-full-cmdline</b>: OpenSSH · <b>core-image-minimal</b>: none at all.</li>
-  <li>Want to poke at a rootfs without booting? <span class="term-inline">runqemu-extract-sdk</span> pulls one apart; <span class="term-inline">runqemu qemux86-64 ./dir</span> boots from a directory over the built-in userspace NFS.</li>
+  <li>Want to poke at a rootfs without booting? <span class="term-inline">runqemu-extract-sdk</span> pulls one apart; <span class="term-inline">runqemu qemux86-64 ./dir</span> boots from a directory over the built-in userspace NFS; <span class="term-inline">runqemu-export-rootfs start|stop|restart</span> controls that server (qemu.html §40.6).</li>
+  <li>Recipe fails mid-build? <span class="term-inline">bitbake -k &lt;target&gt;</span> keeps going as far as possible, so one pass shows the whole error list (<a href="https://docs.yoctoproject.org/dev/overview-manual/concepts.html" target="_blank" rel="noopener">concepts.html</a>).</li>
 </ul>
 <div class="box tip"><span class="box-t">SEE ALSO</span>
 <p>Module 6 automates all of this: <span class="term-inline">testimage</span> boots your image under QEMU and runs test suites over SSH without you touching a key. And <span class="term-inline">devtool deploy-target</span> pushes freshly built binaries into a <em class="hl">running</em> target — no reflash.

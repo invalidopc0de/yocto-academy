@@ -98,7 +98,7 @@ export function termScenarioChrony(): TerminalScenario {
               "  attempt 3/60: correction 0.041s — still above threshold",
               "  attempt 7/60: correction 0.008s — synchronised, exiting 0",
             ], null, 140);
-            term.out("(waitsync blocks until synced — the documented way to gate boot scripts on time)", "dim");
+            term.out("(waitsync blocks until synced — handy for gating boot scripts on time)", "dim");
             st.waited = true;
             Sound.ok();
             return;

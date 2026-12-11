@@ -60,7 +60,7 @@ repos:
 <tr><td><span class="term-inline">includes</span></td><td>Merge other manifests (in-repo or cross-repo), depth-first, later wins.</td></tr>
 <tr><td><span class="term-inline">signed</span> + <span class="term-inline">allowed_signers</span></td><td>Verify repo commit/tag signatures against listed keys.</td></tr>
 </table>
-<p class="oc-muted" style="color:var(--dim)">YAML 1.1 only (PyYAML): quote keys that look like numbers or booleans. Circular includes are rejected.</p>
+<p class="oc-muted" style="color:var(--dim)">YAML 1.1 only (PyYAML): quote keys that look like numbers or booleans. Circular includes are rejected. The manifest pins the umbrella poky repository, which still aggregates meta/, meta-poky/ and meta-yocto-bsp/; the kas documentation's own Poky example does exactly this. The three-repo layout from Module 2 works just as well: what kas cares about is that the layers you list exist.</p>
 <p><span class="code-cap">📖 DOCUMENTED AT: <a href="${KAS_CONF}" target="_blank" rel="noopener">kas — Project Configuration (full reference)</a></span></p>
 `},
     { widget: {

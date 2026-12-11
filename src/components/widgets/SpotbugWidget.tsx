@@ -13,7 +13,7 @@ export default function SpotbugWidget({ w, doneKey }: { w: WidgetConfig; doneKey
   const panelRef = useRef<HTMLDivElement>(null);
 
   const clickLine = (i: number) => {
-    const bug = bugs.find((b) => b.line === i);
+    const bug = bugs.find((b) => b.line === i + 1);
     if (bug && !found.has(i)) {
       const next = new Set(found).add(i);
       setFound(next);
@@ -47,8 +47,8 @@ export default function SpotbugWidget({ w, doneKey }: { w: WidgetConfig; doneKey
         </div>
         <div className="bug-panel" ref={panelRef}>
           <div className="bp-h">BUGS FOUND: {found.size} / {bugs.length}</div>
-          {bugs.filter((b) => found.has(b.line)).map((b) => (
-            <div key={b.line} className="bp-item" dangerouslySetInnerHTML={{ __html: "LINE " + (b.line + 1) + ": " + esc(b.why) + "<span class='fix'>FIX ▸ " + esc(b.fix) + "</span>" }} />
+          {bugs.filter((b) => found.has(b.line - 1)).map((b) => (
+            <div key={b.line} className="bp-item" dangerouslySetInnerHTML={{ __html: "LINE " + b.line + ": " + esc(b.why) + "<span class='fix'>FIX ▸ " + esc(b.fix) + "</span>" }} />
           ))}
           {flash && (
             <div className="bp-item" style={{ color: "var(--warn)" }}>{flash}</div>

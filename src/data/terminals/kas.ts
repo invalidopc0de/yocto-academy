@@ -48,7 +48,7 @@ export function termScenarioKas(): TerminalScenario {
             return;
           }
           await term.say([
-            "installed package kas 4.13",
+            "installed package kas 5.0",
             "  installed binary /home/cadet/.local/bin/kas",
             "done! You can now run 'kas', consider running 'pipx ensurepath'.",
           ], null, 90);
@@ -69,7 +69,7 @@ export function termScenarioKas(): TerminalScenario {
           const sub = (args[0] || "").toLowerCase();
           const file = args.find((a) => a.endsWith(".yml")) || "kas.yml";
           if (sub === "--version" || sub === "-v") {
-            term.out("kas 4.13", "out");
+            term.out("kas 5.0", "out");
             return;
           }
           if (sub === "checkout") {

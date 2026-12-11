@@ -70,12 +70,12 @@ test("M3 · spotbug widget: find every legacy-syntax bug", async ({ page }) => {
   const w = await openWidget(page, "m3", "spotbug");
   await expect(page.locator(".bug-wrap")).toBeVisible();
   for (const bug of w.bugs!) {
-    await page.locator(".bugline").nth(bug.line).click();
+    await page.locator(".bugline").nth(bug.line - 1).click();
   }
   await expect(page.locator(".bp-item", { hasText: "ALL BUGS FOUND" })).toBeVisible();
   await expect(page.locator(".bug-found")).toHaveCount(w.bugs!.length);
   // clicking a clean line complains but finds nothing new
-  const cleanLine = [0, 1, 2, 3, 4, 5, 6, 7, 8].find((n) => !w.bugs!.some((b) => b.line === n));
+  const cleanLine = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].find((n) => !w.bugs!.some((b) => b.line === n + 1));
   if (cleanLine != null) {
     await page.locator(".bugline").nth(cleanLine).click();
     await expect(page.locator(".bp-item", { hasText: "no bug here" })).toBeVisible();

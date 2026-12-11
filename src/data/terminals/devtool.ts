@@ -157,7 +157,7 @@ export function termScenarioDevtool(): TerminalScenario {
           if (!pn || !varname) { term.out("usage: bitbake-getvar -r <recipe> <VAR>   e.g. bitbake-getvar -r blinkenlights WORKDIR", "err"); return; }
           term.out("Variable " + varname + ":", "sys");
           if (varname === "WORKDIR") {
-            term.out("  Value: \"/home/cadet/bitbake-builds/build/tmp/work/core2-64-poky-linux/" + pn + "/1.2.0\"", "out");
+            term.out("  Value: \"/home/cadet/bitbake-builds/build/tmp/work/core2-64-poky-linux/" + pn + "/1.2.0-r0\"", "out");
           } else {
             term.out("  Value: \"<simulated>\"", "out");
           }

@@ -12,7 +12,7 @@ export const REF_INDEX: RefEntry[] = [
   { cmd: "git clone -b yocto-6.1.1 <repo>", what: "Clone bitbake / openembedded-core / meta-yocto for the manual setup", mod: "M2", url: "https://docs.yoctoproject.org/dev-manual/poky-manual-setup.html", src: "poky-manual-setup" },
   { cmd: "source ./layers/openembedded-core/oe-init-build-env", what: "Classic env setup: creates build/ with conf/local.conf + conf/bblayers.conf", mod: "M2", url: "https://docs.yoctoproject.org/dev-manual/poky-manual-setup.html", src: "poky-manual-setup" },
   { cmd: "bitbake <target>", what: "Build a target (recipe or image), e.g. bitbake core-image-minimal", mod: "M2", url: QB, src: "Quick Build" },
-  { cmd: "bitbake -k <target>", what: "Continue as far as possible after errors", mod: "M1", url: "https://docs.yoctoproject.org/dev/overview-manual/concepts.html", src: "concepts.html" },
+  { cmd: "bitbake -k <target>", what: "Continue as far as possible after errors", mod: "M2", url: "https://docs.yoctoproject.org/dev/overview-manual/concepts.html", src: "concepts.html" },
   { cmd: "runqemu [machine] [image] [fstype] [opts]", what: "Boot built images in QEMU (snapshot, nographic, serial, slirp, kvm, qemuparams=…)", mod: "M2", url: "https://docs.yoctoproject.org/dev-manual/qemu.html", src: "qemu.html §40" },
   { cmd: "runqemu-extract-sdk <tarball> <dir>", what: "Extract a rootfs tarball for NFS-style booting", mod: "M2", url: "https://docs.yoctoproject.org/dev-manual/qemu.html", src: "qemu.html §40.6" },
   { cmd: "runqemu-export-rootfs start|stop|restart <loc>", what: "Control the userspace NFS server for runqemu", mod: "M2", url: "https://docs.yoctoproject.org/dev-manual/qemu.html", src: "qemu.html §40.6" },

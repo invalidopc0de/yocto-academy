@@ -247,7 +247,8 @@ test("module widget configs reference real scenarios and data", () => {
           expect((w.code || []).length, where).toBeGreaterThan(3);
           expect((w.bugs || []).length, where).toBeGreaterThanOrEqual(2);
           for (const b of w.bugs || []) {
-            expect(b.line, where + " bug line in range").toBeLessThan((w.code || []).length);
+            expect(b.line, where + " bug line in range (1-based)").toBeGreaterThanOrEqual(1);
+            expect(b.line, where + " bug line in range").toBeLessThanOrEqual((w.code || []).length);
             expect(b.why.length, where).toBeGreaterThan(10);
             expect(b.fix.length, where).toBeGreaterThan(5);
           }

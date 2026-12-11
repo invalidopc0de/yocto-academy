@@ -64,7 +64,7 @@ chronyc waitsync 60 0.01   # block until synced, correction < 10ms
 chronyc add server time2.example.net iburst   # runtime-only source change</pre>
 <p>Two operational notes from the docs:</p>
 <ul>
-<li><b>waitsync</b> is the documented way to gate boot scripts on time: services that need a correct clock (TLS, logs, schedulers) should wait for it instead of guessing.</li>
+<li><b>waitsync</b> blocks until chronyd has synchronised: the clean way to gate boot scripts on time, so services that need a correct clock (TLS, logs, schedulers) wait instead of guessing.</li>
 <li>chronyc talks to chronyd over a Unix domain socket by default (<span class="term-inline">/var/run/chrony/chronyd.sock</span>, root/chrony user) or via IP; only monitoring commands (tracking, sources, activity, waitsync, …) are allowed from the network by default, and even those only from hosts listed in <span class="term-inline">cmdallow</span>. Time control is root-only territory; keep it that way.</li>
 </ul>
 <div class="box retro"><span class="box-t">DEAD-BATTERY DEVICES</span>

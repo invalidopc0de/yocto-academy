@@ -103,6 +103,7 @@ alias wic="oe-run-native wic-native wic"</pre>
 
 <h3 class="lh">FLASHING: bmaptool (or dd)</h3>
 <p>Build with block-map support and flash the documented way:</p>
+<p><b>Point of caution:</b> the dd line below overwrites everything on /dev/sdX, with no undo. Double-check the device name before running it; a wrong name destroys data.</p>
 <pre class="code" data-lang="sh" data-ref="https://docs.yoctoproject.org/dev-manual/bmaptool.html" data-reftext="dev-manual/bmaptool.html — Flashing Images Using bmaptool">IMAGE_FSTYPES += "wic wic.bmap"
 
 oe-run-native bmaptool-native bmaptool copy mkefidisk-201804191017-sda.direct /dev/sdX

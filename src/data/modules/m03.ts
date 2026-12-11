@@ -98,8 +98,8 @@ PACKAGECONFIG[webui] = "-DWITH_WEBUI=ON,-DWITH_WEBUI=OFF,libmicrohttpd"
 <tr><td>=</td><td>Plain (lazy) assignment — references expand when used.</td></tr>
 <tr><td>:=</td><td>Immediate assignment — expands right now. Required for things like <span class="term-inline">FILESEXTRAPATHS:prepend := "\${THISDIR}/\${PN}:"</span>.</td></tr>
 <tr><td>+=</td><td>Append with a space separator. Fine in recipes; <b>avoid in global config files</b> (parse-order traps) — prefer :append there.</td></tr>
-<tr><td>?=</td><td>Weak default — set only if not already set.</td></tr>
-<tr><td>??=</td><td>Weaker default — set only if nothing has set it, even weakly. The PACKAGECONFIG idiom.</td></tr>
+<tr><td>?=</td><td>Default (a "softer" assignment): set only if the variable is undefined; with several ?=, the first wins.</td></tr>
+<tr><td>??=</td><td>Weak default: what the variable expands to if no other operator assigned it. A later ??= replaces an earlier weak default; any real assignment (=, :=, +=, ?=) beats it. The PACKAGECONFIG idiom.</td></tr>
 <tr><td>:append / :prepend / :remove</td><td>Override operators: modify a variable only under the given condition(s). Note the <b>leading space</b> you must include — :append does not add one.</td></tr>
 </table>
 <p><span class="code-cap">📖 DOCUMENTED AT: := and FILESEXTRAPATHS <a href="https://docs.yoctoproject.org/dev-manual/layers.html" target="_blank" rel="noopener">layers.html §3.5.1</a> · leading space + :append rationale <a href="https://docs.yoctoproject.org/dev-manual/customizing-images.html" target="_blank" rel="noopener">customizing-images.html §4.1</a> · operators <a href="https://docs.yoctoproject.org/bitbake/bitbake-user-manual/bitbake-user-manual-metadata.html" target="_blank" rel="noopener">BitBake User Manual — metadata</a> · Bootlin on += in global configs <a href="https://bootlin.com/pub/conferences/2024/meetup/dautheribes-yocto-best-practices/dautheribes-yocto-best-practices.pdf" target="_blank" rel="noopener">best practices #6</a></span></p>
@@ -178,6 +178,7 @@ FILES:\${PN}:append:rpi = " \${sysconfdir}/X11/xorg.conf.d/*"</pre>
       title: "DRILL: EXHUME THE RECIPE (5 BUGS)",
       intro: "This recipe was dug up from a 2018 backup. Click every line that's wrong — the panel explains each fix with its documentation source.",
       code: [
+        "# recipe file: hello_2.12.2.bb",
         "DESCRIPTION = \"GNU Hello - classic first program\"",
         "HOMEPAGE = \"https://www.gnu.org/software/hello/\"",
         "LICENSE = \"GPL-3.0-only\"",
@@ -195,11 +196,11 @@ FILES:\${PN}:append:rpi = " \${sysconfdir}/X11/xorg.conf.d/*"</pre>
         "inherit autotools gettext",
       ],
       bugs: [
-        { line: 4, why: "No LIC_FILES_CHKSUM — the documented skeleton recipe always pairs LICENSE with a checksum of the license file, so license changes can't slip by silently.", fix: "Add LIC_FILES_CHKSUM = \"file://COPYING;md5=&lt;checksum&gt;\" (recipetool/devtool compute it for you)." },
-        { line: 5, why: "Hardcoded version 2.10 in the URL — and the recipe file would be named hello_2.12.2.bb, so this fetches the WRONG version. Docs: don't hardcode versions in SRC_URI.", fix: "SRC_URI = \"\${GNU_MIRROR}/hello/hello-\${PV}.tar.gz\" — then upgrades = rename the recipe file." },
-        { line: 7, why: "libc6-dev is Debian notation. Recipes must use OpenEmbedded package names.", fix: "DEPENDS = \"glibc\" — the docs' example: glibc-dev, not libc6-dev." },
-        { line: 8, why: "RDEPENDS_package is legacy underscore syntax from before the override-syntax change.", fix: "RDEPENDS:\${PN} = \"libgcc\" — modern per-package override (new-recipe.html §5.9)." },
-        { line: 10, why: "do_install_append() is legacy underscore syntax for task extension.", fix: "do_install:append() { ... } — colon syntax, as in every current doc example (layers.html §3.5.2)." },
+        { line: 5, why: "No LIC_FILES_CHKSUM — the documented skeleton recipe always pairs LICENSE with a checksum of the license file, so license changes can't slip by silently.", fix: "Add LIC_FILES_CHKSUM = \"file://COPYING;md5=&lt;checksum&gt;\" (recipetool/devtool compute it for you)." },
+        { line: 6, why: "Hardcoded version 2.10 in the URL — and the recipe file would be named hello_2.12.2.bb, so this fetches the WRONG version. Docs: don't hardcode versions in SRC_URI.", fix: "SRC_URI = \"\${GNU_MIRROR}/hello/hello-\${PV}.tar.gz\" — then upgrades = rename the recipe file." },
+        { line: 8, why: "libc6-dev is Debian notation. Recipes must use OpenEmbedded package names.", fix: "DEPENDS = \"glibc\": DEPENDS takes recipe names, and the OE-Core recipe is glibc. libc6-dev is Debian's package name; the docs' glibc-dev example (customizing-images) is about IMAGE_INSTALL package names, a different variable." },
+        { line: 9, why: "RDEPENDS_package is legacy underscore syntax from before the override-syntax change.", fix: "RDEPENDS:\${PN} = \"libgcc\" — modern per-package override (new-recipe.html §5.9)." },
+        { line: 11, why: "do_install_append() is legacy underscore syntax for task extension.", fix: "do_install:append() { ... } — colon syntax, as in every current doc example (layers.html §3.5.2)." },
       ],
       hint: "CLICK EVERY LINE THAT IS WRONG — THE PANEL EXPLAINS EACH FIX.",
     } },

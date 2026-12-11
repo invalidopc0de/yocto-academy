@@ -99,6 +99,7 @@ export function termScenarioSwupdate(): TerminalScenario {
             dryRun ? "Dry run complete. The device is untouched." : "Update installation completed successfully.",
           ], null, 130);
           if (!dryRun) {
+            term.out("(this simulation's .swu is unsigned; production updates must be signed, see the checklist)", "dim");
             st.installed = true;
             term.out("(a real run reboots into the new image — swupdate-progress or a post-update command does that)", "dim");
             Sound.ok();
