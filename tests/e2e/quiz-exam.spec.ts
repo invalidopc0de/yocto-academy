@@ -37,7 +37,11 @@ async function answerAll(page: import("@playwright/test").Page, answers: number[
 test("module quiz: correct answers verify the disk and award the bonus", async ({ page }) => {
   const quiz = await openQuiz(page, "m1");
   await expect(page.locator(".q-progress")).toContainText("QUESTION 1/" + quiz.qs.length);
-  await answerAll(page, quiz.qs.map((q) => q.a));
+  // answer Q1, then verify Q2's markup renders as markup, not as literal text
+  await page.locator(".q-opts .q-opt").nth(quiz.qs[0].a).click();
+  await page.locator(".q-next").click();
+  await expect(page.locator(".q-text .term-inline")).toContainText("apt");
+  await answerAll(page, quiz.qs.slice(1).map((q) => q.a));
   await expect(page.locator(".q-result")).toBeVisible();
   await expect(page.locator(".score.pass")).toContainText(quiz.qs.length + "/" + quiz.qs.length);
   await expect(page.locator(".stamp")).toContainText("DISK VERIFIED");

@@ -144,6 +144,57 @@ test("sources list is complete and cited", () => {
   expect(all).toMatch(/chrony/i);
 });
 
+/* Fields rendered as plain text (React escapes them, or the app esc()s them)
+   must never contain real HTML tags — that renders as leaked markup.
+   Placeholder tokens like <file>, <target>, <full SHA> are fine: they are
+   not HTML tag names. */
+const HTML_TAG_RE = /<\/?(?:span|div|b|i|em|strong|code|a|br|p|ul|ol|li|table|tbody|thead|tr|td|th|h[1-6]|pre|img|input|button|form|label|section|header|footer|nav|main|article|aside|figure|figcaption|hr|small|sub|sup|mark|kbd|samp|var|cite|q|blockquote|dl|dt|dd)\b/i;
+
+test("text-rendered data fields contain no HTML markup", () => {
+  const violations: string[] = [];
+  const check = (where: string, value: unknown) => {
+    if (typeof value !== "string") return;
+    const m = value.match(HTML_TAG_RE);
+    if (m) violations.push(where + ": " + m[0] + " in \"" + value.slice(0, 60) + "...\"");
+  };
+
+  for (const m of COURSE) {
+    check(m.id + " title", m.title);
+    check(m.id + " blurb", m.blurb);
+    for (const [pi, p] of m.pages.entries()) {
+      const at = m.id + " page " + (pi + 1);
+      if (p.quiz) {
+        p.quiz.qs.forEach((q, qi) => {
+          q.opts.forEach((o, oi) => check(at + " quiz q" + (qi + 1) + " opt" + (oi + 1), o));
+        });
+      }
+      const w = p.widget;
+      if (!w) continue;
+      check(at + " widget title", w.title);
+      check(at + " widget intro", w.intro);
+      check(at + " widget hint", w.hint);
+      check(at + " widget successMsg", w.successMsg);
+      check(at + " widget scenarioText", w.scenarioText);
+      (w.pairs || []).forEach((pair, i) => { check(at + " pair" + i + " t", pair.t); check(at + " pair" + i + " d", pair.d); });
+      if (w.type === "order") (w.items as string[] || []).forEach((it, i) => check(at + " order item" + i, it));
+      if (w.type === "classify") (w.items as { s: string; why: string }[] || []).forEach((it, i) => { check(at + " classify s" + i, it.s); check(at + " classify why" + i, it.why); });
+      (w.bugs || []).forEach((b, i) => { check(at + " bug" + i + " why", b.why); check(at + " bug" + i + " fix", b.fix); });
+      (w.options || []).forEach((o, i) => { check(at + " option" + i + " label", o.label); check(at + " option" + i + " note", o.note); });
+      (w.layers || []).forEach((l, i) => { check(at + " layer" + i + " name", l.name); check(at + " layer" + i + " why", l.why); });
+    }
+  }
+
+  EXAM_QUESTIONS.forEach((q, i) => q.opts.forEach((o, oi) => check("exam q" + (i + 1) + " opt" + (oi + 1), o)));
+  GLOSSARY.forEach((g) => { check("glossary " + g.t + " t", g.t); check("glossary " + g.t + " d", g.d); });
+  // reference `cmd` fields are exempt: angle brackets there are command
+  // placeholders (<VAR>, <img>) that happen to collide with tag names —
+  // they render as literal text inside <code>, which is exactly right.
+  REF_INDEX.forEach((r) => { check("ref " + r.cmd + " what", r.what); check("ref " + r.cmd + " src", r.src); });
+  SOURCES.forEach((s) => { check("source " + s.t + " t", s.t); check("source " + s.t + " note", s.note); });
+
+  expect(violations, "leaked markup in text-rendered fields").toEqual([]);
+});
+
 test("terminal scenarios are internally consistent", () => {
   const scenarios = [
     ["setup", termScenarioSetup()],

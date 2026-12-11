@@ -133,7 +133,7 @@ export default function Quiz({ quiz, modId, onPass, moduleQuiz }: QuizProps) {
       <div className="q-progress">
         {quiz.title.toUpperCase()} · QUESTION {i + 1}/{n} · BEST SCORE: {best}%
       </div>
-      <div className="q-text">{q.q}</div>
+      <div className="q-text" dangerouslySetInnerHTML={{ __html: q.q }} />
       <div className="q-opts">
         {q.opts.map((o, oi) => {
           let cls = "q-opt";

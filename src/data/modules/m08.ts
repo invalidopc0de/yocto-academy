@@ -112,7 +112,7 @@ kas menu                    # Kconfig-style interactive configuration</pre>
             ref: { url: KAS_CONT, text: "kas — Building in a Container (dump)" } },
           { q: "kas-container runs kas…",
             opts: ["Only on Windows", "In a QEMU VM it creates", "Inside a Docker/Podman container with the build env preinstalled", "After sourcing oe-init-build-env"],
-            a: 2, why: "The wrapper runs kas in the project's container image (ghcr.io/siemens/kas/kas:<version>), decoupling the build from the host — Docker or Podman, rootless Podman preferred.",
+            a: 2, why: "The wrapper runs kas in the project's container image (ghcr.io/siemens/kas/kas:&lt;version&gt;), decoupling the build from the host — Docker or Podman, rootless Podman preferred.",
             ref: { url: KAS_CONT, text: "kas — Building in a Container" } },
         ],
       } },
