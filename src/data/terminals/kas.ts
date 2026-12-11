@@ -27,12 +27,12 @@ export function termScenarioKas(): TerminalScenario {
   ];
   return {
     id: "term-kas",
-    title: "KAS — REPRODUCIBLE BUILDS FROM ONE YAML FILE",
+    title: "KAS: REPRODUCIBLE BUILDS FROM ONE YAML FILE",
     st0: { cwd: "src" },
     intro: [
-      "YOCTO-TRON TRAINING SHELL — you are in ~/bitbake-builds.",
+      "YOCTO-TRON TRAINING SHELL: you are in ~/bitbake-builds.",
       "Your team wants one command that checks out the exact layers,",
-      "configures the build and produces the image — on any machine, in CI.",
+      "configures the build and produces the image, on any machine, in CI.",
       "That command is kas. Mission: install it, inspect a manifest, build,",
       "and pin the revisions so the build is reproducible forever.",
       "",
@@ -52,7 +52,7 @@ export function termScenarioKas(): TerminalScenario {
             "  installed binary /home/cadet/.local/bin/kas",
             "done! You can now run 'kas', consider running 'pipx ensurepath'.",
           ], null, 90);
-          term.out("✔ kas installed — pipx is the documented install path (getting-started)", "ok");
+          term.out("✔ kas installed: pipx is the documented install path (getting-started)", "ok");
           st.kas = true;
           Sound.ok();
         },
@@ -62,7 +62,7 @@ export function termScenarioKas(): TerminalScenario {
         run: async (term, args, st) => {
           if (!st.kas) {
             term.out("kas: command not found. Install it first: pipx install kas", "err");
-            term.out("(pipx creates an isolated venv and keeps dependencies correct — getting-started)", "dim");
+            term.out("(pipx creates an isolated venv and keeps dependencies correct; see getting-started)", "dim");
             Sound.err();
             return;
           }
@@ -89,7 +89,7 @@ export function termScenarioKas(): TerminalScenario {
               term.out("kas dump needs the repositories first. Run: kas checkout " + file, "err");
               return;
             }
-            term.out("# flat, merged configuration — exactly what kas will use:", "dim");
+            term.out("# flat, merged configuration, exactly what kas will use:", "dim");
             await term.say(KAS_YML, null, 55);
             term.out("↑ header/repos/target merged; local_conf_header entries would appear here too", "dim");
             st.dumped = true;
@@ -122,7 +122,7 @@ export function termScenarioKas(): TerminalScenario {
               return;
             }
             term.out("Entering the build environment (bitbake available, build/ as cwd)...", "sys");
-            term.out("(this is where you would run bitbake <target> manually — like Module 2, but kas configured it)", "dim");
+            term.out("(this is where you would run bitbake <target> manually, like Module 2, but kas configured it)", "dim");
             st.shell = true;
             return;
           }
@@ -146,7 +146,7 @@ export function termScenarioKas(): TerminalScenario {
         },
       },
       "kas-container": {
-        help: "run kas inside Docker/Podman — no host toolchain needed",
+        help: "run kas inside Docker/Podman: no host toolchain needed",
         run: async (term, args, st) => {
           const sub = (args[0] || "").toLowerCase();
           if (sub !== "build" && sub !== "checkout") {
@@ -166,7 +166,7 @@ export function termScenarioKas(): TerminalScenario {
             st.checkedOut = true;
           }
           simNote(term);
-          term.out("✔ same manifest, zero host setup — this is the CI story", "ok");
+          term.out("✔ same manifest, zero host setup: this is the CI story", "ok");
           Sound.ok();
         },
       },

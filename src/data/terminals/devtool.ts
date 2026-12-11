@@ -22,10 +22,10 @@ export function termScenarioDevtool(): TerminalScenario {
   ].join("\n");
   return {
     id: "term-devtool",
-    title: "THE DEVTOOL INNER LOOP — GUIDED SIMULATION",
+    title: "THE DEVTOOL INNER LOOP: GUIDED SIMULATION",
     st0: { cwd: "build", added: false },
     intro: [
-      "YOCTO-TRON TRAINING SHELL — you are in the build directory.",
+      "YOCTO-TRON TRAINING SHELL: you are in the build directory.",
       "A QEMU target is assumed running with SSH (root@192.168.7.2, per the ide-sdk docs default).",
       "Mission: take a source repo all the way into your own layer, the devtool way.",
       "Type 'help' or click a suggestion chip. Click output to fast-forward.",
@@ -142,7 +142,7 @@ export function termScenarioDevtool(): TerminalScenario {
           }
           if (sub === "upgrade") {
             term.out("devtool upgrade <recipe> creates a new recipe version for newer upstream software.", "dim");
-            term.out("Covered in the module text — the simulation keeps to the core loop.", "dim");
+            term.out("Covered in the module text; the simulation keeps to the core loop.", "dim");
             return;
           }
           term.out("devtool: subcommand not simulated here. Try: add / edit-recipe / build / build-image / deploy-target / finish / reset / upgrade", "err");
@@ -161,7 +161,7 @@ export function termScenarioDevtool(): TerminalScenario {
           } else {
             term.out("  Value: \"<simulated>\"", "out");
           }
-          term.out("(the output also shows HOW the variable got its value — great for debugging)", "dim");
+          term.out("(the output also shows HOW the variable got its value: great for debugging)", "dim");
           st.getvar = true;
         },
       },

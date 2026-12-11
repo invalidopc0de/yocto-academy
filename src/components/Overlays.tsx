@@ -70,7 +70,7 @@ export function RefsOverlay({ onClose }: { onClose: () => void }) {
   return (
     <Overlay id="overlay-refs" label="reference card" onClose={onClose}>
       <div className="ovl-head">
-        <h2>REFERENCE CARD — EVERY COMMAND, WITH ITS SOURCE</h2>
+        <h2>REFERENCE CARD: EVERY COMMAND, WITH ITS SOURCE</h2>
         <CloseBtn onClose={onClose} />
       </div>
       <p className="screen-sub" style={{ marginBottom: 10 }}>
@@ -116,7 +116,7 @@ export function SourcesOverlay({ onClose }: { onClose: () => void }) {
       </div>
       <p className="ovl-note">
         This course was assembled and verified in December 2026. Commands, variable names and syntax reflect
-        the Yocto Project 6.1 documentation (and 6.0 LTS where noted). The build ecosystem moves fast —
+        the Yocto Project 6.1 documentation (and 6.0 LTS where noted). The build ecosystem moves fast;
         when in doubt, the links above are the source of truth.
       </p>
     </Overlay>

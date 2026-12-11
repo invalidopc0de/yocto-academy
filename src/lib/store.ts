@@ -47,7 +47,7 @@ function persist() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(state));
   } catch {
-    /* private mode etc. — keep going in memory */
+    /* private mode etc.; keep going in memory */
   }
 }
 

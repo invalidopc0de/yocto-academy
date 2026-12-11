@@ -32,10 +32,10 @@ export function termScenarioSwupdate(): TerminalScenario {
   ];
   return {
     id: "term-swupdate",
-    title: "SWUPDATE — SHIP AN UPDATE TO THE FLEET",
+    title: "SWUPDATE: SHIP AN UPDATE TO THE FLEET",
     st0: { inTarget: true },
     intro: [
-      "YOCTO-TRON TRAINING SHELL — you are on the TARGET (QEMU image, root shell).",
+      "YOCTO-TRON TRAINING SHELL: you are on the TARGET (QEMU image, root shell).",
       "The build server produced product-1.1.0.swu; it sits in the current directory",
       "(in real life: copied over from tmp/deploy/images/, a USB stick, or a server).",
       "Mission: check the update, dry-run it, install it, verify versions,",
@@ -89,7 +89,7 @@ export function termScenarioSwupdate(): TerminalScenario {
             return;
           }
           await term.say([
-            "sw-description: version 1.1.0 — device hardware revision 1.2: COMPATIBLE",
+            "sw-description: version 1.1.0, device hardware revision 1.2: COMPATIBLE",
             dryRun ? "DRY-RUN (-n): artifacts would be installed, nothing written" : "installing ...",
             "  handler 'ubivol': rootfs.ubifs -> volume 'rootfs' ... " + (dryRun ? "[dry-run] OK" : "OK"),
             "  sha256 verified: rootfs.ubifs",
@@ -101,7 +101,7 @@ export function termScenarioSwupdate(): TerminalScenario {
           if (!dryRun) {
             term.out("(this simulation's .swu is unsigned; production updates must be signed, see the checklist)", "dim");
             st.installed = true;
-            term.out("(a real run reboots into the new image — swupdate-progress or a post-update command does that)", "dim");
+            term.out("(a real run reboots into the new image: swupdate-progress or a post-update command does that)", "dim");
             Sound.ok();
           } else {
             st.dryRun = true;

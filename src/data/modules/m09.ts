@@ -114,7 +114,7 @@ inherit swupdate</pre>
         type: "terminal",
         id: "swupdate",
         scenario: "swupdate",
-        hint: "YOU ARE ON THE TARGET. CHECK, DRY-RUN, INSTALL — IN THAT ORDER.",
+        hint: "YOU ARE ON THE TARGET. CHECK, DRY-RUN, INSTALL. IN THAT ORDER.",
       } },
     { doc: `
 <h3 class="lh">RUNNING IT IN THE FIELD</h3>

@@ -19,7 +19,7 @@ function splitCmd(line: string): string[] {
 const JOKES: Record<string, string> = {
   sudo: "NICE TRY. You are already root in this simulator. Your sudo privileges: absolute.",
   whoami: "a fine human, probably caffeinated. Rank pending.",
-  make: "make: *** No rule to make target 'world'. In Yocto you would say: bitbake world — and yes, that target is real (the layer-compatibility tests run it).",
+  make: "make: *** No rule to make target 'world'. In Yocto you would say: bitbake world. And yes, that target is real (the layer-compatibility tests run it).",
   vim: "vim is not installed in 1984. Continue with the suggested commands.",
   emacs: "the mode line is blinking at you. It says: use the chips below.",
   coffee: "brewing... done. Caffeine level: optimal for reading recipe syntax.",
@@ -210,7 +210,7 @@ export function mountTerminal(container: HTMLElement, cfg: TerminalScenario, key
     const joke = JOKES[cmd];
     if (joke) { t.out(joke, "sys"); Sound.blip(); return; }
     t.out(cmd + ": command not found.", "err");
-    t.out("This training terminal only implements what the documentation describes — no made-up commands here. Type 'help', or click a suggestion chip. (" + line.trim().split(" ")[0] + " is not part of this simulation.)", "dim");
+    t.out("This training terminal only implements what the documentation describes: no made-up commands here. Type 'help', or click a suggestion chip. (" + line.trim().split(" ")[0] + " is not part of this simulation.)", "dim");
     Sound.err();
   }
 

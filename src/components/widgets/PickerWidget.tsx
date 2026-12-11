@@ -97,12 +97,12 @@ export default function PickerWidget({ w, doneKey }: { w: WidgetConfig; doneKey:
           <div className="pk-verdict" ref={verdictRef} style={{ display: "" }}>
             {rows.map((r, i) => (
               <div key={i} style={{ color: r.color }}>
-                <b>{r.mark} {r.name}</b> — {r.why}
+                <b>{r.mark} {r.name}</b>: {r.why}
               </div>
             ))}
             {allOk && (
               <div style={{ color: "var(--ok)", marginTop: 8 }}>
-                ★ STACK ASSEMBLED CORRECTLY — that is a production-shaped layer setup.
+                ★ STACK ASSEMBLED CORRECTLY: that is a production-shaped layer setup.
               </div>
             )}
           </div>

@@ -112,7 +112,7 @@ export default function Quiz({ quiz, modId, onPass, moduleQuiz }: QuizProps) {
         ) : (
           <div>
             <div className="md-sub">
-              NEED {need}/{n} TO PASS. REVIEW THE MODULE — THE ANSWERS IN THE EXPLANATIONS ARE THE REAL TEACHING.
+              NEED {need}/{n} TO PASS. REVIEW THE MODULE: THE ANSWERS IN THE EXPLANATIONS ARE THE REAL TEACHING.
             </div>
             <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap", marginTop: 14 }}>
               <button className="btn primary" onClick={() => { Sound.blip(); setRunId((x) => x + 1); }}>↻ RETRY QUIZ</button>

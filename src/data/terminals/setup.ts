@@ -5,10 +5,10 @@ import { Sound } from "../../lib/audio";
 export function termScenarioSetup(): TerminalScenario {
   return {
     id: "term-setup",
-    title: "FIRST BUILD — GUIDED SIMULATION",
+    title: "FIRST BUILD: GUIDED SIMULATION",
     st0: { cwd: "src" },
     intro: [
-      "YOCTO-TRON TRAINING SHELL v2.6 — simulated build host",
+      "YOCTO-TRON TRAINING SHELL v2.6: simulated build host",
       "You are in ~/bitbake-builds with your layers already cloned",
       "(bitbake, openembedded-core, meta-yocto, per the manual setup page).",
       "This simulation is pinned to the yocto-6.0.1 LTS branch: best practice #1.",
@@ -30,14 +30,14 @@ export function termScenarioSetup(): TerminalScenario {
       } },
       "source": {
         alias: ["."],
-        help: "source oe-init-build-env — create & enter the build dir",
+        help: "source oe-init-build-env: create & enter the build dir",
         run: async (term, args, st) => {
           const joined = args.join(" ");
           if (!/oe-init-build-env/.test(joined)) {
             term.out("usage: source ./layers/openembedded-core/oe-init-build-env", "err");
             return;
           }
-          if (st.cwd === "build") { term.out("Build environment already initialized — you are in build/.", "dim"); return; }
+          if (st.cwd === "build") { term.out("Build environment already initialized; you are in build/.", "dim"); return; }
           await term.say([
             "### Shell environment set up for builds. ###",
             "You had no conf/local.conf file. This configuration file has therefore been",
@@ -82,7 +82,7 @@ export function termScenarioSetup(): TerminalScenario {
           }
           if (f === "conf/local.conf") {
             await term.say([
-              "# (excerpt — the full file is mostly comments)",
+              "# (excerpt: the full file is mostly comments)",
               'MACHINE = "qemux86-64"',
               "#DL_DIR ?= \"\${TOPDIR}/downloads\"",
               "#SSTATE_DIR ?= \"\${TOPDIR}/sstate-cache\"",
@@ -124,7 +124,7 @@ export function termScenarioSetup(): TerminalScenario {
             const frag = args[1] || "";
             if (/root-login-with-empty-password/.test(frag)) {
               term.out("Fragment core/yocto/root-login-with-empty-password enabled.", "ok");
-              term.out("(dev convenience — never ship empty root passwords to production)", "dim");
+              term.out("(dev convenience: never ship empty root passwords to production)", "dim");
               st.fragment = true;
             } else if (/sstate-mirror-cdn/.test(frag)) {
               term.out("Fragment core/yocto/sstate-mirror-cdn enabled. Builds will pull prebuilt artifacts where possible.", "ok");
@@ -179,7 +179,7 @@ export function termScenarioSetup(): TerminalScenario {
           await term.say([
             "QEMU-ready. Booting " + st.built + " ...",
             (nographic ? "(nographic: serial console in this shell)" : "(graphical console would open in a window)"),
-            snap ? "(snapshot mode: rootfs changes will NOT persist — perfect for testing)" : "",
+            snap ? "(snapshot mode: rootfs changes will NOT persist; perfect for testing)" : "",
             "",
             "[    0.000000] Linux version 6.18.0 (yocto-builder@buildhost) (gcc 15.2, GNU ld 2.45) #1 SMP PREEMPT_DYNAMIC",
             "[    0.000000] Command line: console=ttyS0,115200 root=/dev/ram0 rw",
@@ -190,7 +190,7 @@ export function termScenarioSetup(): TerminalScenario {
             "qemux86-64 login: ",
           ], null, 130);
           if (!st.fragment) {
-            term.out("Login failed. The modern default denies root login — enable the dev fragment:", "warn");
+            term.out("Login failed. The modern default denies root login; enable the dev fragment:", "warn");
             term.out("  bitbake-config-build enable-fragment core/yocto/root-login-with-empty-password", "dim");
             Sound.err();
             return;
@@ -205,7 +205,7 @@ export function termScenarioSetup(): TerminalScenario {
       uname: {
         help: "kernel info (inside QEMU)",
         run: async (term, args, st) => {
-          if (!st.inTarget) { term.out("Linux yocto-tron 6.18.0-generic #1 SMP x86_64 (host — run 'runqemu' to get inside an image)", "dim"); return; }
+          if (!st.inTarget) { term.out("Linux yocto-tron 6.18.0-generic #1 SMP x86_64 (host: run 'runqemu' to get inside an image)", "dim"); return; }
           term.out("Linux qemux86-64 6.18.0 #1 SMP PREEMPT_DYNAMIC x86_64", "out");
         },
       },

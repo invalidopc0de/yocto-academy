@@ -17,7 +17,7 @@ const BUILD_LINES = [
   "NOTE: Recipes of target blinken-os is complete.",
   "",
   "tmp/deploy/images/qemux86-64/blinken-os-qemux86-64.ext4",
-  "[ simulation compressed — a real build takes as long as it takes ]",
+  "[ simulation compressed: a real build takes as long as it takes ]",
 ];
 
 const BOOT_LINES = [
@@ -100,7 +100,7 @@ export default function BuilderWidget({ w, doneKey }: { w: WidgetConfig; doneKey
       <p>{w.intro || "Pick what goes into your image, watch the recipe write itself, then build and boot it. Everything here follows the documented customization patterns."}</p>
       <div className="bd-wrap">
         <div className="bd-opts">
-          <div className="bd-h">IMAGE CONTENTS — BASE: core-image-minimal</div>
+          <div className="bd-h">IMAGE CONTENTS · BASE: core-image-minimal</div>
           {options.map((o) => (
             <label className="bd-opt" key={o.id}>
               <input

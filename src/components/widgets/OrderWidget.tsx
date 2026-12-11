@@ -25,7 +25,7 @@ export default function OrderWidget({ w, doneKey }: { w: WidgetConfig; doneKey: 
     if (allOk) {
       setSolved(true);
       setMsg({
-        text: w.successMsg || "PERFECT PIPELINE — that is exactly the order BitBake runs the normal recipe tasks.",
+        text: w.successMsg || "PERFECT PIPELINE: that is exactly the order BitBake runs the normal recipe tasks.",
         cls: "order-msg ok",
       });
       completeWidget(doneKey, msgRef.current);
@@ -34,7 +34,7 @@ export default function OrderWidget({ w, doneKey }: { w: WidgetConfig; doneKey: 
       const bad = new Set<number>();
       final.forEach((p, i) => { if (!p || p.correct !== i) bad.add(i); });
       setBadSlots(bad);
-      setMsg({ text: "NOT QUITE — the red slots are out of place. Click them to take the tasks back.", cls: "order-msg bad" });
+      setMsg({ text: "NOT QUITE: the red slots are out of place. Click them to take the tasks back.", cls: "order-msg bad" });
       Sound.err();
       setTimeout(() => setBadSlots(new Set()), 1100);
     }
@@ -44,7 +44,7 @@ export default function OrderWidget({ w, doneKey }: { w: WidgetConfig; doneKey: 
     if (usedPool.has(poolIdx)) return;
     const empty = placed.findIndex((p) => p === null);
     if (empty === -1) {
-      setMsg({ text: "Slots are full — click one to take a task back.", cls: "order-msg" });
+      setMsg({ text: "Slots are full: click one to take a task back.", cls: "order-msg" });
       return;
     }
     const it = pool[poolIdx];

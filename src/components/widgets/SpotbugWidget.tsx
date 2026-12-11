@@ -24,7 +24,7 @@ export default function SpotbugWidget({ w, doneKey }: { w: WidgetConfig; doneKey
       Sound.tick();
     } else {
       Sound.err();
-      setFlash("Line " + (i + 1) + ": no bug here. Careful — some of this old-school syntax is still perfectly valid.");
+      setFlash("Line " + (i + 1) + ": no bug here. Careful: some of this old-school syntax is still perfectly valid.");
       if (flashTimer.current) window.clearTimeout(flashTimer.current);
       flashTimer.current = window.setTimeout(() => setFlash(null), 2400);
     }
@@ -35,7 +35,7 @@ export default function SpotbugWidget({ w, doneKey }: { w: WidgetConfig; doneKey
   return (
     <div>
       <h3 className="lh">{w.title || "SPOT THE BUGS"}</h3>
-      <p>{w.intro || "This recipe is a time capsule from an older era of Yocto. Click every line that is wrong — the panel explains each fix."}</p>
+      <p>{w.intro || "This recipe is a time capsule from an older era of Yocto. Click every line that is wrong; the panel explains each fix."}</p>
       <div className="bug-wrap">
         <div className="bug-code">
           {code.map((line, i) => (

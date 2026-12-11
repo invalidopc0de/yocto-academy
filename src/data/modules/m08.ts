@@ -29,7 +29,7 @@ export const m08: CourseModule = {
 `},
     { doc: `
 <h3 class="lh">ANATOMY OF A MANIFEST</h3>
-<p>This is the documentation's own minimal oe-core example — two repos, pinned tags <i>and</i> commits, signed-repo verification optional:</p>
+<p>The docs' own minimal oe-core example, with two repos, pinned tags <i>and</i> commits, and optional signed-repo verification:</p>
 <pre class="code" data-lang="yaml" data-ref="${KAS_CONF}" data-reftext="kas — Project Configuration (oe-core example)">header:
   version: 19
   machine: qemux86-64

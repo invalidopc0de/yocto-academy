@@ -76,7 +76,7 @@ export default function Menu(props: MenuProps) {
               onClick={() => {
                 if (!unlocked) {
                   Sound.err();
-                  props.status("DISK LOCKED — VERIFY MODULE " + modules[i - 1].num + " FIRST (or enable INSTRUCTOR mode below).");
+                  props.status("DISK LOCKED: VERIFY MODULE " + modules[i - 1].num + " FIRST (or enable INSTRUCTOR mode below).");
                   return;
                 }
                 Sound.blip();
@@ -88,7 +88,7 @@ export default function Menu(props: MenuProps) {
                   if (unlocked) { Sound.blip(); props.onOpen(i); }
                   else {
                     Sound.err();
-                    props.status("DISK LOCKED — VERIFY MODULE " + modules[i - 1].num + " FIRST (or enable INSTRUCTOR mode below).");
+                    props.status("DISK LOCKED: VERIFY MODULE " + modules[i - 1].num + " FIRST (or enable INSTRUCTOR mode below).");
                   }
                 }
               }}
@@ -110,7 +110,7 @@ export default function Menu(props: MenuProps) {
           onClick={() => {
             if (!examUnlocked) {
               Sound.err();
-              props.status("EXAM LOCKED — FINISH ALL " + modules.length + " MODULES FIRST.");
+              props.status("EXAM LOCKED: FINISH ALL " + modules.length + " MODULES FIRST.");
               return;
             }
             Sound.blip();
@@ -120,7 +120,7 @@ export default function Menu(props: MenuProps) {
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              if (!examUnlocked) { Sound.err(); props.status("EXAM LOCKED — FINISH ALL " + modules.length + " MODULES FIRST."); }
+              if (!examUnlocked) { Sound.err(); props.status("EXAM LOCKED: FINISH ALL " + modules.length + " MODULES FIRST."); }
               else if (examDone) props.onCert();
               else { Sound.blip(); props.onExam(); }
             }

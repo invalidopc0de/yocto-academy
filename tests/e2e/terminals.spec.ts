@@ -94,7 +94,7 @@ test("M8 · kas mission: install → checkout → dump → build → lock", asyn
   await termSays(page, "Type 'help'", 15_000);
 
   await chip(page, "pipx install kas");
-  await termSays(page, "kas installed — pipx is the documented install path");
+  await termSays(page, "kas installed: pipx is the documented install path");
 
   await chip(page, "kas checkout kas.yml");
   await termSays(page, "3 layers enabled");

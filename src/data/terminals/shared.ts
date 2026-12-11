@@ -2,7 +2,7 @@ import type { Term } from "../../types";
 
 /* ---------- shared simulation flavor ---------- */
 export function simNote(term: Term) {
-  term.out("[ simulation compressed for training — the real thing takes as long as it takes ]", "dim");
+  term.out("[ simulation compressed for training: the real thing takes as long as it takes ]", "dim");
 }
 export const PROGRESS_LINES = [
   "Loading cache: 100% |██████████████████████████████████████| Time: 0:00:02",

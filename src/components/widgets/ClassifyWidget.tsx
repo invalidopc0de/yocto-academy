@@ -44,7 +44,7 @@ export default function ClassifyWidget({ w, doneKey }: { w: WidgetConfig; doneKe
       ? "FLAWLESS. The production committee is impressed."
       : finalScore >= Math.ceil(items.length * 0.7)
         ? "Solid. Re-read the misses and you are ready for production duty."
-        : "Hmm. These are the mistakes that bite teams in production — worth another read of the module.";
+        : "Hmm. These are the mistakes that bite teams in production; worth another read of the module.";
 
   return (
     <div>

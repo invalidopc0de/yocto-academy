@@ -21,7 +21,7 @@ const BOOT_ART = [
 ].join("\n");
 
 const BOOT_LINES: [string, string][] = [
-  ["EDUTRONICS BIOS v2.60 — POWER-ON SELF TEST", ""],
+  ["EDUTRONICS BIOS v2.60: POWER-ON SELF TEST", ""],
   ["CPU: MOS 65802 @ 16.0 MHZ", " OK"],
   ["RAM TEST: 65536K BASE + 65536K EXTENDED", " OK"],
   ["DETECTING BUILD HOST", " OK"],
