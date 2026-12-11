@@ -1,0 +1,30 @@
+{
+  "name": "yocto-academy",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Retro 80s-style interactive training for the Yocto Project — every command cited to the official documentation",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "test:data": "playwright test tests/data.integrity.spec.ts",
+    "test:e2e": "playwright test tests/e2e",
+    "test:ui": "playwright test --ui"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
