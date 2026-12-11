@@ -7,7 +7,7 @@ function diplomaArt(name: string, xp: number): string {
   const line = (s: string) => s.padEnd(58).slice(0, 58);
   return (
     "╔" + "═".repeat(58) + "╗\n" +
-    "║" + line("          ✦ YOCTO ACADEMY — CLASS OF 2026 ✦          ") + "║\n" +
+    "║" + line("            * YOCTO ACADEMY - CLASS OF 2026 *") + "║\n" +
     "╠" + "═".repeat(58) + "╣\n" +
     "║" + line("") + "║\n" +
     "║" + line("        THIS CERTIFIES THAT                         ") + "║\n" +

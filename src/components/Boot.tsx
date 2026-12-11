@@ -2,15 +2,22 @@ import { useEffect, useRef, useState } from "react";
 import { esc, REDUCED, sleep } from "../lib/dom";
 import { Sound } from "../lib/audio";
 
+/* Built with programmatic padding and ASCII-only content: hand-typed box
+   art drifts a character here and there, and a wide glyph (em dash) inside
+   the frame breaks the right border in fonts that render it double-width. */
+const BOOT_ART_WIDTH = 53;
+function bootLine(inner: string) {
+  return "│" + inner.padEnd(BOOT_ART_WIDTH) + "│";
+}
 const BOOT_ART = [
-  "┌───────────────────────────────────────────────────┐",
-  "│                                                   │",
-  "│         Y O C T O   A C A D E M Y   v2.6          │",
-  "│         interactive embedded-linux training        │",
-  "│                                                   │",
-  "│   (c) 1984 EDUTRONICS INC. — REFLOPPY 2026 EDITION │",
-  "│                                                   │",
-  "└───────────────────────────────────────────────────┘",
+  "┌" + "─".repeat(BOOT_ART_WIDTH) + "┐",
+  bootLine(""),
+  bootLine("         Y O C T O   A C A D E M Y   v2.6"),
+  bootLine("         interactive embedded-linux training"),
+  bootLine(""),
+  bootLine("   (c) 1984 EDUTRONICS INC. - REFLOPPY 2026 EDITION"),
+  bootLine(""),
+  "└" + "─".repeat(BOOT_ART_WIDTH) + "┘",
 ].join("\n");
 
 const BOOT_LINES: [string, string][] = [
