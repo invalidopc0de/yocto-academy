@@ -14,14 +14,14 @@ export const m09: CourseModule = {
   pages: [
     { doc: `
 <h3 class="lh">THE DAY AFTER SHIPPING</h3>
-<p class="lede">You built a beautiful image (Module 5). It flashes once, in a factory. Then the device is deployed — in a car, a factory floor, a medical cart — and eighteen months later someone finds a security hole, or support asks for a feature. If updating field devices means sending an engineer with a cable, you have a product, not a platform.</p>
-<p><b>SWUpdate</b> (Stefano Babic's project, GPL-2.0 with OpenSSL exception) is "a Linux Update agent with the goal to provide an efficient and safe way to update an embedded" device — from local media (USB stick, SD card), an embedded web server, or a remote backend. It is a <b>framework</b>: installers are pluggable <b>handlers</b> (raw partition writes, UBI volumes, raw NAND flash, bootloader env, even custom FPGA/MCU protocols).</p>
+<p class="lede">You built a beautiful image (Module 5). It flashes once, in a factory. Then the device is deployed (in a car, a factory floor, a medical cart), and eighteen months later someone finds a security hole, or support asks for a feature. If updating field devices means sending an engineer with a cable, you have a product, not a platform.</p>
+<p><b>SWUpdate</b> (Stefano Babic's project, GPL-2.0 with OpenSSL exception) is "a Linux Update agent with the goal to provide an efficient and safe way to update an embedded" device, from local media (USB stick, SD card), an embedded web server, or a remote backend. It is a <b>framework</b>: installers are pluggable <b>handlers</b> (raw partition writes, UBI volumes, raw NAND flash, bootloader env, even custom FPGA/MCU protocols).</p>
 <table class="kv">
 <tr><th>CONCEPT</th><th>WHAT IT MEANS</th></tr>
-<tr><td>.swu file</td><td>The delivery unit: a <b>cpio archive</b> holding <span class="term-inline">sw-description</span> (first file) plus every artifact — images, scripts, bootloader env files.</td></tr>
+<tr><td>.swu file</td><td>The delivery unit: a <b>cpio archive</b> holding <span class="term-inline">sw-description</span> (first file) plus every artifact: images, scripts, bootloader env files.</td></tr>
 <tr><td>sw-description</td><td>The manifest: libconfig syntax (JSON also supported) describing version, hardware compatibility, and how each artifact gets installed.</td></tr>
 <tr><td>handler</td><td>The code that installs one artifact type: <span class="term-inline">raw</span>, <span class="term-inline">ubivol</span>, <span class="term-inline">flash</span>, <span class="term-inline">bootloader</span>, …</td></tr>
-<tr><td>streaming</td><td>Artifacts can install straight from the network stream (<span class="term-inline">installed-directly</span>) — no temporary copy, for small-RAM targets.</td></tr>
+<tr><td>streaming</td><td>Artifacts can install straight from the network stream (<span class="term-inline">installed-directly</span>), no temporary copy, for small-RAM targets.</td></tr>
 <tr><td>power-off safe</td><td>Updates are transactions: a power cut mid-write leaves the old software bootable (with the right bootloader setup).</td></tr>
 </table>
 <p><span class="code-cap">📖 DOCUMENTED AT: <a href="${SW_MAIN}" target="_blank" rel="noopener">SWUpdate — software update for embedded system</a> · <a href="${SW_REPO}" target="_blank" rel="noopener">github.com/sbabic/swupdate</a></span></p>
@@ -66,18 +66,18 @@ export const m09: CourseModule = {
 };</pre>
 <p>The rules that keep fleets alive:</p>
 <ul>
-<li><b>hardware-compatibility</b> — SWUpdate reads the board revision (e.g. from <span class="term-inline">/etc/hwrevision</span>) and <b>refuses</b> to install if it is not listed. Plain strings or POSIX-regex entries prefixed <span class="term-inline">#RE:</span>.</li>
-<li><b>sha256</b> — per-artifact hash; verified while the data streams. Required when images are signed.</li>
-<li><b>install-if-different / install-if-higher</b> — compared against <span class="term-inline">/etc/sw-versions</span> (name→version pairs): skip what is already there, refuse downgrades. Version schema: <span class="term-inline">major.minor.rev.build</span> (0..65535 per field) or semantic versioning.</li>
-<li><b>scripts</b> — Lua or shell, run pre-/post-install (<span class="term-inline">preinst</span>/<span class="term-inline">postinst</span>/<span class="term-inline">postfailure</span> functions).</li>
-<li><b>bootenv</b> — bootloader environment changes (U-Boot, GRUB, EFI Boot Guard).</li>
+<li><b>hardware-compatibility</b>: SWUpdate reads the board revision (e.g. from <span class="term-inline">/etc/hwrevision</span>) and <b>refuses</b> to install if it is not listed. Plain strings or POSIX-regex entries prefixed <span class="term-inline">#RE:</span>.</li>
+<li><b>sha256</b>: per-artifact hash; verified while the data streams. Required when images are signed.</li>
+<li><b>install-if-different / install-if-higher</b>: compared against <span class="term-inline">/etc/sw-versions</span> (name→version pairs): skip what is already there, refuse downgrades. Version schema: <span class="term-inline">major.minor.rev.build</span> (0..65535 per field) or semantic versioning.</li>
+<li><b>scripts</b>: Lua or shell, run pre-/post-install (<span class="term-inline">preinst</span>/<span class="term-inline">postinst</span>/<span class="term-inline">postfailure</span> functions).</li>
+<li><b>bootenv</b>: bootloader environment changes (U-Boot, GRUB, EFI Boot Guard).</li>
 </ul>
-<p><b>Dual copy (A/B):</b> group installs under software collections — <span class="term-inline">stable { copy-1: … copy-2: … }</span> — and select at runtime with <span class="term-inline">swupdate --select stable,alt</span> (or <span class="term-inline">-e "stable,copy1"</span>). One .swu serves both slots; the bootloader logic picks where the next boot goes.</p>
+<p><b>Dual copy (A/B):</b> group installs under software collections (<span class="term-inline">stable { copy-1: … copy-2: … }</span>) and select at runtime with <span class="term-inline">swupdate --select stable,alt</span> (or <span class="term-inline">-e "stable,copy1"</span>). One .swu serves both slots; the bootloader logic picks where the next boot goes.</p>
 <p><span class="code-cap">📖 DOCUMENTED AT: <a href="${SW_DESC}" target="_blank" rel="noopener">SWUpdate — sw-description syntax and tags</a></span></p>
 `},
     { doc: `
 <h3 class="lh">BUILDING .SWU FILES WITH YOCTO</h3>
-<p>The <b>meta-swupdate</b> layer cross-compiles SWUpdate and generates the compound images. Add it to <span class="term-inline">bblayers.conf</span> (it depends on meta-oe, so add that too), then write a recipe that inherits the <span class="term-inline">swupdate</span> class — this is the documentation's template, nearly verbatim:</p>
+<p>The <b>meta-swupdate</b> layer cross-compiles SWUpdate and generates the compound images. Add it to <span class="term-inline">bblayers.conf</span> (it depends on meta-oe, so add that too), then write a recipe that inherits the <span class="term-inline">swupdate</span> class. This is the documentation's template, nearly verbatim:</p>
 <pre class="code" data-lang="bb" data-ref="${SW_YOCTO}" data-reftext="meta-swupdate — Template for recipe using the class">DESCRIPTION = "Example recipe generating SWU image"
 SECTION = ""
 LICENSE = ""
@@ -99,15 +99,15 @@ SWUPDATE_IMAGES_FSTYPES[core-image-full-cmdline] = ".ubifs"
 SWUPDATE_IMAGES_FSTYPES[uImage] = ".bin"
 
 inherit swupdate</pre>
-<p>The class (and <span class="term-inline">swugenerator-native</span> behind it) collects the artifacts from the deploy directory, expands variables, hashes, signs and packs them. conveniences the class gives you:</p>
+<p>The class (and <span class="term-inline">swugenerator-native</span> behind it) collects the artifacts from the deploy directory, expands variables, hashes, signs and packs them. Conveniences the class gives you:</p>
 <ul>
-<li><b>Automatic sha256:</b> in sw-description write <span class="term-inline">sha256 = "$swupdate_get_sha256(&lt;file&gt;)"</span> — the class computes it at build time.</li>
+<li><b>Automatic sha256:</b> in sw-description write <span class="term-inline">sha256 = "$swupdate_get_sha256(&lt;file&gt;)"</span>, and the class computes it at build time.</li>
 <li><b>BitBake variable expansion:</b> <span class="term-inline">version = "@@DISTRO_VERSION@@"</span> inserts the build's variables.</li>
 <li><b>Package versions:</b> <span class="term-inline">version = "$swupdate_get_pkgvar(u-boot)"</span> pulls PV (or PKGV with <span class="term-inline">u-boot@PKGV</span>) from package data.</li>
-<li><b>Signing:</b> <span class="term-inline">SWUPDATE_SIGNING = "RSA"</span> (or CMS/CUSTOM) + <span class="term-inline">SWUPDATE_PRIVATE_KEY</span> — the .swu gets signed; devices verify before installing.</li>
+<li><b>Signing:</b> <span class="term-inline">SWUPDATE_SIGNING = "RSA"</span> (or CMS/CUSTOM) + <span class="term-inline">SWUPDATE_PRIVATE_KEY</span>. The .swu gets signed; devices verify before installing.</li>
 <li><b>Encryption:</b> <span class="term-inline">SWUPDATE_AES_FILE</span> + <span class="term-inline">SWUPDATE_IMAGES_ENCRYPTED[artifact] = "1"</span> (needs CONFIG_ENCRYPTED_IMAGES).</li>
 </ul>
-<p>Two shortcuts: <span class="term-inline">inherit swupdate-image</span> on your <i>image recipe itself</i> (single-artifact SWUs, no extra recipe), and <span class="term-inline">MACHINE=&lt;machine&gt; bitbake swupdate-image</span> builds a rescue initrd with SWUpdate already inside — the "device is bricked, mount this and restore" disk.</p>
+<p>Two shortcuts: <span class="term-inline">inherit swupdate-image</span> on your <i>image recipe itself</i> (single-artifact SWUs, no extra recipe), and <span class="term-inline">MACHINE=&lt;machine&gt; bitbake swupdate-image</span> builds a rescue initrd with SWUpdate already inside: the "device is bricked, mount this and restore" disk.</p>
 <p><span class="code-cap">📖 DOCUMENTED AT: <a href="${SW_YOCTO}" target="_blank" rel="noopener">meta-swupdate — building with Yocto</a> · layer: <a href="${SW_LAYER}" target="_blank" rel="noopener">github.com/sbabic/meta-swupdate</a></span></p>
 `},
     { widget: {
@@ -126,7 +126,7 @@ swupdate -i product-1.1.0.swu -v     # install (verbose)
 swupdate -w "--document-root ./www --port 8080"   # embedded web UI (Mongoose)
 swupdate -d "-u https://updates.example.com/f.swu" # downloader client
 swupdate -u "-t default -u http://hawkbit:8080 -i 25"  # suricatta daemon</pre>
-<p><b>Suricatta</b> (the "meerkat" — a mongoose-family daemon mode) is how fleets update themselves: it polls a backend (hawkBit via its DAU API, or a simple general-purpose HTTP server that answers 302-with-Location when an update exists), downloads, installs, reboots, and reports the result back using the update state persisted in the bootloader environment (<span class="term-inline">ustate</span>). A systemd unit ships as the documented pattern:</p>
+<p><b>Suricatta</b> (the "meerkat", a mongoose-family daemon mode) is how fleets update themselves: it polls a backend (hawkBit via its DAU API, or a simple general-purpose HTTP server that answers 302-with-Location when an update exists), downloads, installs, reboots, and reports the result back using the update state persisted in the bootloader environment (<span class="term-inline">ustate</span>). A systemd unit ships as the documented pattern:</p>
 <pre class="code" data-lang="sh" data-ref="${SW_MAIN}" data-reftext="SWUpdate — systemd Integration">[Service]
 Type=notify
 RuntimeDirectory=swupdate
@@ -137,11 +137,11 @@ ExecStart=/usr/bin/swupdate -u '-t default -u http://localhost -i 25'
 WantedBy=multi-user.target</pre>
 <p>And the production checklist this module keeps circling back to:</p>
 <ul>
-<li><b>Sign your images</b> (SWUPDATE_SIGNING + <span class="term-inline">-k</span> public key on device) — an unsigned update channel is a remote code execution channel.</li>
-<li><b>hardware-compatibility</b> in every sw-description — one wrong .swu to the wrong board revision is a recall.</li>
-<li><b>Dual copy + bootloader transaction markers</b> — power cuts and bad updates must not brick.</li>
-<li><b>install-if-different / install-if-higher</b> — idempotent fleets, no downgrade accidents.</li>
-<li>Keep <span class="term-inline">/etc/sw-versions</span> honest — it is the device's memory of what it runs.</li>
+<li><b>Sign your images</b> (SWUPDATE_SIGNING + <span class="term-inline">-k</span> public key on device): an unsigned update channel is a remote code execution channel.</li>
+<li><b>hardware-compatibility</b> in every sw-description: one wrong .swu to the wrong board revision is a recall.</li>
+<li><b>Dual copy + bootloader transaction markers</b>: power cuts and bad updates must not brick.</li>
+<li><b>install-if-different / install-if-higher</b>: idempotent fleets, no downgrade accidents.</li>
+<li>Keep <span class="term-inline">/etc/sw-versions</span> honest; it is the device's memory of what it runs.</li>
 </ul>
 <p><span class="code-cap">📖 DOCUMENTED AT: <a href="${SW_MAIN}" target="_blank" rel="noopener">SWUpdate — Running SWUpdate</a> · <a href="${SW_SURI}" target="_blank" rel="noopener">Suricatta daemon mode</a> · also: add SWUpdate to an image via <a href="${CUST_IMG}" target="_blank" rel="noopener">IMAGE_INSTALL (dev-manual)</a></span></p>
 `},
@@ -158,7 +158,7 @@ WantedBy=multi-user.target</pre>
             ref: { url: SW_MAIN, text: "SWUpdate — command line parameters" } },
           { q: "install-if-different compares the artifact's name/version against…",
             opts: ["the cloud server's database", "the .swu's sha256", "the bootloader environment", "/etc/sw-versions on the device"],
-            a: 3, why: "SWUpdate looks for /etc/sw-versions (pairs of component name and version) and skips installation when name+version match — useful for risky or redundant artifacts like bootloaders.",
+            a: 3, why: "SWUpdate looks for /etc/sw-versions (pairs of component name and version) and skips installation when name+version match, useful for risky or redundant artifacts like bootloaders.",
             ref: { url: SW_DESC, text: "sw-description — Checking version of installed software" } },
           { q: "In Yocto, generating the .swu from built images is done by…",
             opts: ["Running swugenerator on the host after bitbake", "A recipe that inherits the swupdate class from meta-swupdate, listing SWUPDATE_IMAGES", "bitbake core-image-minimal-swu", "A .bbappend on core-image-minimal"],
@@ -166,7 +166,7 @@ WantedBy=multi-user.target</pre>
             ref: { url: SW_YOCTO, text: "meta-swupdate — The swupdate class" } },
           { q: "Suricatta is…",
             opts: ["A Yocto layer for SD cards", "The web UI of SWUpdate", "SWUpdate's daemon mode: polls a backend (hawkBit / generic HTTP), installs, reboots, reports status", "A signature scheme"],
-            a: 2, why: "Suricatta (meerkat) polls the server for updates, runs the install, reboots, and reports the outcome via the bootloader-persisted update state — the fleet mode. The web UI is the separate Mongoose daemon mode (-w).",
+            a: 2, why: "Suricatta (meerkat) polls the server for updates, runs the install, reboots, and reports the outcome via the bootloader-persisted update state. It is the fleet mode; the web UI is the separate Mongoose daemon mode (-w).",
             ref: { url: SW_SURI, text: "Suricatta daemon mode" } },
         ],
       } },
